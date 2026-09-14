@@ -2,9 +2,14 @@
   "defaultModel": "cu/default",
   "defaultProvider": "9router",
   "defaultThinkingLevel": "high",
+  "enabledModels": [
+    "9router/**"
+  ],
   "lastChangelogVersion": "0.85.1",
   "packages": [
-    "npm:@ollama/pi-web-search"
+    "npm:@ollama/pi-web-search",
+    "npm:pi-mcp-adapter",
+    "npm:@juicesharp/rpiv-ask-user-question"
   ],
   "theme": "noctalia"
 }
