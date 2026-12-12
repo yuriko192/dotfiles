@@ -1,0 +1,35 @@
+if vim.g.vscode then
+  return {}
+end
+
+local function custom_header()
+  return {
+    '',
+    ' ███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗ ',
+    ' ████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║ ',
+    ' ██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║ ',
+    ' ██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║ ',
+    ' ██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║ ',
+    ' ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝ ',
+    '',
+  }
+end
+
+return {
+  {
+    'nvimdev/dashboard-nvim',
+    event = 'VimEnter',
+    config = function()
+      require('dashboard').setup {
+        config = {
+          header = custom_header(),
+          shortcut = {},
+          packages = { enable = true }, -- show how many plugins neovim loaded
+          project = { enable = true, limit = 8, action = 'Telescope find_files cwd=' },
+          footer = {}, -- footer
+        },
+      }
+    end,
+    dependencies = { { 'nvim-tree/nvim-web-devicons' } },
+  },
+}
