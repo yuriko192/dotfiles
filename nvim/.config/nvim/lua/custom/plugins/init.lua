@@ -3,45 +3,12 @@
 --
 -- See the kickstart.nvim README for more information
 
-local result = {}
-
-return result
-
--- if vim.g.vscode then
---   return result
--- end
---
--- function tableConcat(t1, t2)
---   for i = 1, #t2 do
---     t1[#t1 + 1] = t2[i]
---   end
---   return t1
--- end
---
--- local resultWithoutVscode = {
---   -- {
---   --   'nvim-tree/nvim-tree.lua',
---   --   version = '*',
---   --   lazy = false,
---   --   dependencies = {
---   --     'nvim-tree/nvim-web-devicons',
---   --   },
---   --   config = function()
---   --     require('nvim-tree').setup {
---   --       on_attach = function(bufnr)
---   --         local api = require 'nvim-tree.api'
---   --
---   --         api.config.mappings.default_on_attach(bufnr)
---   --
---   --         vim.keymap.set('n', '<C-e>', '<cmd>NvimTreeToggle<CR>', { desc = 'nvimtree toggle window' })
---   --         vim.keymap.set('n', '<leader>e', '<cmd>NvimTreeFocus<CR>', { desc = 'nvimtree focus window' })
---   --
---   --         vim.keymap.set('n', '<leader>FF', '<cmd>NvimTreeFindFile<CR>', { desc = 'nvimtree focus window' })
---   --       end,
---   --     }
---   --   end,
---   -- },
--- }
---
--- result = tableConcat(result, resultWithoutVscode)
--- return result
+-- Iterate over all Lua files in the plugins directory and load them.
+-- `vim.fs.dir()` iteration order is unspecified and must not be relied upon.
+local plugins_dir = vim.fs.joinpath(vim.fn.stdpath 'config', 'lua', 'custom', 'plugins')
+for file_name, type in vim.fs.dir(plugins_dir, { follow = true }) do
+  if (type == 'file' or type == 'link') and file_name:match '%.lua$' and file_name ~= 'init.lua' then
+    local module = file_name:gsub('%.lua$', '')
+    require('custom.plugins.' .. module)
+  end
+end

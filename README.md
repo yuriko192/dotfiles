@@ -26,7 +26,8 @@ dotfiles/
 ├── scripts/                      helper CLIs (not a stow package)
 ├── zsh/.zshrc                    -> ~/.zshrc
 ├── nvim/.editorconfig            -> ~/.editorconfig
-├── nvim/.config/nvim/...         -> ~/.config/nvim/...
+├── nvim/.config/nvim/...         -> ~/.config/nvim/...   (vim.pack, Neovim 0.12+)
+├── nvim_bak/.config/nvim_bak/... -> ~/.config/nvim_bak/... (old lazy.nvim config)
 ├── tmux/.config/tmux/tmux.conf   -> ~/.config/tmux/tmux.conf
 ├── ghostty/.config/ghostty/config
 ├── starship/.config/starship.toml
@@ -182,6 +183,25 @@ scripts/link zsh nvim tmux ghostty starship lazygit pi cursor
 ```
 
 `stow -R` (restow) removes old symlinks for the package, then stows again.
+
+### Neovim plugins
+
+`nvim` uses the built-in `vim.pack` manager. Versions are pinned in
+`nvim/.config/nvim/nvim-pack-lock.json` (commit it after updating).
+
+```bash
+nvim +'lua vim.pack.update()'                    # update plugins
+nvim +'lua vim.pack.update(nil, { offline = true })'  # inspect pending state
+```
+
+Claude Code integration (`claudecode.nvim`) is bound under `<leader>c`.
+
+The previous lazy.nvim config is kept in `nvim_bak`. To run it:
+
+```bash
+stow nvim_bak               # -> ~/.config/nvim_bak
+NVIM_APPNAME=nvim_bak nvim  # separate data/state under ~/.local/share/nvim_bak
+```
 
 ## Remove a package from `$HOME`
 

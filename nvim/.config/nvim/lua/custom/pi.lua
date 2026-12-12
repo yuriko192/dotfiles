@@ -1038,16 +1038,18 @@ local function handle_pi_event(event)
       elseif event.success and event.command == "get_available_models" and event.id and event.id == state._pick_model_id then
         state._pick_model_id = nil
         local models = event.data and event.data.models or {}
-        if #models == 0 then
-          notify("No models available", vim.log.levels.WARN)
-        else
-          local items = {}
-          for _, model in ipairs(models) do
+        local items = {}
+        for _, model in ipairs(models) do
+          if model.provider == "9router" then
             table.insert(items, {
               display = (model.name or model.id) .. " (" .. (model.provider or "?") .. ")",
               model = model,
             })
           end
+        end
+        if #items == 0 then
+          notify("No 9router models available", vim.log.levels.WARN)
+        else
           vim.ui.select(items, {
             prompt = "Select pi model:",
             format_item = function(item) return item.display end,
@@ -2801,7 +2803,7 @@ local function setup()
   vim.keymap.set("n", "<leader><C-p>r", resume_conversation, { desc = "Agent: Resume conversation" })
 
   vim.opt.autoread = true
-  vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
+  vim.api.nvim_create_autocmd({ "FocusGained" }, {
     pattern = "*",
     command = "checktime",
   })

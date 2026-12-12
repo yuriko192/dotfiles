@@ -1,0 +1,9 @@
+tags
+test.sh
+nvim
+
+spell/
+
+# nvim-pack-lock.json is tracked on purpose - see :help vim.pack-lockfile
+
+.DS_Store

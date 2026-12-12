@@ -11,17 +11,25 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
+local function join_format_undo()
+  pcall(vim.cmd.undojoin)
+end
+
 -- Auto format on save
 vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
   pattern = { '*.templ' },
-  callback = vim.lsp.buf.format,
+  callback = function()
+    join_format_undo()
+    vim.lsp.buf.format { async = false }
+  end,
 })
 
 -- auto reformat go code on save
 vim.api.nvim_create_autocmd('BufWritePre', {
   pattern = '*.go',
   callback = function()
-    local params = vim.lsp.util.make_range_params()
+    local clients = vim.lsp.get_clients { bufnr = 0, method = 'textDocument/codeAction' }
+    local params = vim.lsp.util.make_range_params(0, clients[1] and clients[1].offset_encoding or 'utf-16')
     params.context = { only = { 'source.organizeImports' } }
     -- buf_request_sync defaults to a 1000ms timeout. Depending on your
     -- machine and codebase, you may want longer. Add an additional
@@ -33,10 +41,12 @@ vim.api.nvim_create_autocmd('BufWritePre', {
       for _, r in pairs(res.result or {}) do
         if r.edit then
           local enc = (vim.lsp.get_client_by_id(cid) or {}).offset_encoding or 'utf-16'
+          join_format_undo()
           vim.lsp.util.apply_workspace_edit(r.edit, enc)
         end
       end
     end
+    join_format_undo()
     vim.lsp.buf.format { async = false }
   end,
 })

@@ -1,16 +1,12 @@
 if vim.g.vscode then
-  return {}
+  return
 end
 
-return {
-  {
-    'kevalin/mermaid.nvim',
-    dependencies = { { 'nvim-treesitter/nvim-treesitter', branch = 'main', version = false } },
-    config = function()
-      require('mermaid').setup()
-
-      -- Install the tree-sitter parser manually if TSInstall fails
-      -- :TSInstall mermaid
-    end,
-  },
+vim.pack.add {
+  { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
+  'https://github.com/kevalin/mermaid.nvim',
 }
+require('mermaid').setup()
+
+-- Install the tree-sitter parser manually if TSInstall fails
+-- :TSInstall mermaid

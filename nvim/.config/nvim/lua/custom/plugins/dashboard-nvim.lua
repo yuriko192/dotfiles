@@ -1,5 +1,5 @@
 if vim.g.vscode then
-  return {}
+  return
 end
 
 local function custom_header()
@@ -15,21 +15,16 @@ local function custom_header()
   }
 end
 
-return {
-  {
-    'nvimdev/dashboard-nvim',
-    event = 'VimEnter',
-    config = function()
-      require('dashboard').setup {
-        config = {
-          header = custom_header(),
-          shortcut = {},
-          packages = { enable = true }, -- show how many plugins neovim loaded
-          project = { enable = true, limit = 8, action = 'Telescope find_files cwd=' },
-          footer = {}, -- footer
-        },
-      }
-    end,
-    dependencies = { { 'nvim-tree/nvim-web-devicons' } },
+vim.pack.add {
+  'https://github.com/nvim-tree/nvim-web-devicons',
+  'https://github.com/nvimdev/dashboard-nvim',
+}
+require('dashboard').setup {
+  config = {
+    header = custom_header(),
+    shortcut = {},
+    packages = { enable = true }, -- show how many plugins neovim loaded
+    project = { enable = true, limit = 8, action = 'Telescope find_files cwd=' },
+    footer = {}, -- footer
   },
 }

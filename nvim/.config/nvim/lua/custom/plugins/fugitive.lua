@@ -1,14 +1,8 @@
 if vim.g.vscode then
-  return {}
+  return
 end
 
-return {
-  {
-    'tpope/vim-fugitive',
-    config = function()
-      vim.keymap.set('n', '<leader>gs', vim.cmd.Git, { desc = 'Toggle Git fugitive' })
-      vim.keymap.set('n', '<leader>gl', ':Git log<CR>', { desc = 'Toggle Git logs' })
-      vim.keymap.set('n', '<leader>gb', ':Git blame<CR>', { desc = 'Toggle Git blame' })
-    end,
-  },
-}
+vim.pack.add { 'https://github.com/tpope/vim-fugitive' }
+vim.keymap.set('n', '<leader>gs', vim.cmd.Git, { desc = 'Toggle Git fugitive' })
+vim.keymap.set('n', '<leader>gl', ':Git log<CR>', { desc = 'Toggle Git logs' })
+vim.keymap.set('n', '<leader>gb', ':Git blame<CR>', { desc = 'Toggle Git blame' })

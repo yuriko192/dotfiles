@@ -1,12 +1,6 @@
 if vim.g.vscode then
-  return {}
+  return
 end
 
-return {
-  {
-    'olrtg/nvim-emmet',
-    config = function()
-      vim.keymap.set({ 'n', 'v' }, '<leader>ne', require('nvim-emmet').wrap_with_abbreviation, { desc = 'Emmet - Wrap Abbreviation' })
-    end,
-  },
-}
+vim.pack.add { 'https://github.com/olrtg/nvim-emmet' }
+vim.keymap.set({ 'n', 'v' }, '<leader>ne', require('nvim-emmet').wrap_with_abbreviation, { desc = 'Emmet - Wrap Abbreviation' })

@@ -1,45 +1,28 @@
 if vim.g.vscode then
-  return {}
+  return
 end
 
 vim.env.GOFLAGS = '-mod=readonly'
 
-return {
-  {
-    'ray-x/go.nvim',
-    branch = 'master',
-    dependencies = { -- optional packages
-      'ray-x/guihua.lua',
-      'neovim/nvim-lspconfig',
-      { 'nvim-treesitter/nvim-treesitter', branch = 'main', version = false },
-    },
-    opts = {
-      settings = {
-        gopls = {
-          completeUnimported = true,
-          usePlaceholders = true,
-          staticcheck = true,
-          gofumpt = true,
-          analyses = {
-            unusedparams = true,
-          },
-        },
+-- Keep go.nvim on `master` for Neovim 0.12; tag v0.11 targets Neovim 0.11 / treesitter `master`.
+-- Binaries are installed/updated by the PackChanged hook in init.lua.
+vim.pack.add {
+  'https://github.com/ray-x/guihua.lua',
+  'https://github.com/neovim/nvim-lspconfig',
+  { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
+  { src = 'https://github.com/ray-x/go.nvim', version = 'master' },
+}
+require('go').setup {
+  settings = {
+    gopls = {
+      completeUnimported = true,
+      usePlaceholders = true,
+      staticcheck = true,
+      gofumpt = true,
+      analyses = {
+        unusedparams = true,
       },
-      capabilities = require('blink.cmp').get_lsp_capabilities(),
     },
-    config = function(lp, opts)
-      require('go').setup(opts)
-      local format_sync_grp = vim.api.nvim_create_augroup('GoFormat', {})
-      vim.api.nvim_create_autocmd('BufWritePre', {
-        pattern = '*.go',
-        callback = function()
-          require('go.format').goimports()
-        end,
-        group = format_sync_grp,
-      })
-    end,
-    event = { 'CmdlineEnter' },
-    ft = { 'go', 'gomod', 'gosum', 'gotmpl', 'gohtmltmpl', 'gotexttmpl', 'templ' },
-    build = ':lua require("go.install").update_all_sync()', -- if you need to install/update all binaries
   },
+  capabilities = require('blink.cmp').get_lsp_capabilities(),
 }
