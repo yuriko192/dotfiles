@@ -1,0 +1,107 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+    "agent_servers": {
+        "claude-acp": {
+            "type": "registry",
+        },
+    },
+    "proxy": "",
+    "buffer_font_weight": 300.0,
+    "icon_theme": "Material Icon Theme",
+    "project_panel": {
+        "dock": "left",
+    },
+    "outline_panel": {
+        "dock": "left",
+    },
+    "collaboration_panel": {
+        "dock": "left",
+    },
+    "agent": {
+        "dock": "right",
+        "favorite_models": [],
+        "model_parameters": [],
+    },
+    "git_panel": {
+        "group_by": "status",
+        "tree_view": true,
+        "dock": "left",
+    },
+    "ui_font_size": 15.0,
+    "buffer_font_size": 12.0,
+    "theme": {
+        "mode": "dark",
+        "light": "One Light",
+        "dark": "Tokyo Night",
+    },
+
+    "vim_mode": true,
+    "vim": {
+        // Mirrors nvim with `clipboard` unset: system clipboard only via `space y`.
+        "use_system_clipboard": "never",
+        "use_smartcase_find": true,
+    },
+    "which_key": {
+        "enabled": true,
+        "delay_ms": 0,
+    },
+    "vertical_scroll_margin": 10,
+    "use_smartcase_search": true,
+    "soft_wrap": "none",
+    "tab_size": 4,
+    "hard_tabs": false,
+    "show_whitespaces": "trailing",
+    "format_on_save": "on",
+
+    "auto_install_extensions": {
+        "tokyo-night": true,
+        "lua": true,
+        "html": true,
+        "templ": true,
+        "emmet": true,
+        "java": true,
+        "odin": true,
+        "zig": true,
+        "make": true,
+        "toml": true,
+        "dockerfile": true,
+        "sql": true,
+        "mermaid": true,
+    },
+
+    "languages": {
+        "Lua": {
+            "formatter": {
+                "external": { "command": "stylua", "arguments": ["-"] },
+            },
+        },
+        "JSON": {
+            "formatter": {
+                "external": { "command": "jq", "arguments": ["."] },
+            },
+        },
+        "Templ": {
+            "language_servers": [
+                "templ",
+                "tailwindcss-language-server",
+                "emmet-language-server",
+                "...",
+            ],
+        },
+    },
+
+    "lsp": {
+        "tailwindcss-language-server": {
+            "settings": {
+                "includeLanguages": { "templ": "html" },
+            },
+        },
+    },
+}

@@ -1,0 +1,138 @@
+// Ported from ~/.config/nvim (leader = space).
+[
+  {
+    // "!Editor && !Terminal" keeps the leader keys working with no file open or a non-text panel focused.
+    "context": "VimControl && !menu || !Editor && !Terminal",
+    "bindings": {
+      "space space": "tab_switcher::Toggle",
+      "space s f": "file_finder::Toggle",
+      "space s g": "pane::DeploySearch",
+      "space s g c": "project_symbols::Toggle",
+      "space s d": "diagnostics::Deploy",
+      "space s .": "projects::OpenRecent",
+      "space s k": "zed::OpenKeymap",
+      "space s s": "command_palette::Toggle",
+      "space /": "buffer_search::Deploy",
+      "space q": "diagnostics::Deploy",
+      "space q s": "zed::Quit",
+      "space x x": "pane::CloseActiveItem",
+      "space x e": "pane::CloseOtherItems",
+      "space r n": "editor::SelectAllMatches",
+      "space y": ["workspace::SendKeystrokes", "\" + y"],
+      "space h s": "git::StageAndNext",
+      "space h r": "git::Restore",
+      "space h shift-s": "git::StageFile",
+      "space h shift-r": "git::RestoreFile",
+      "space h p": "editor::ToggleSelectedDiffHunks",
+      "space h b": "editor::BlameHover",
+      "space t shift-d": "editor::ExpandAllDiffHunks",
+      "space t h": "editor::ToggleInlayHints",
+      "space g s": "git_panel::ToggleFocus",
+      "space g b": "git::Blame",
+      // Harpoon stand-in: pinned tabs stay leftmost, so indices 0-3 are the pins.
+      "space a a": "pane::TogglePinTab",
+      "space a 1": ["pane::ActivateItem", 0],
+      "space a 2": ["pane::ActivateItem", 1],
+      "space a 3": ["pane::ActivateItem", 2],
+      "space a 4": ["pane::ActivateItem", 3],
+      "space d b": "editor::ToggleBreakpoint",
+      "space d d": "debugger::Continue",
+      "space d t": "debug_panel::ToggleFocus",
+      "space c c": "agent::ToggleFocus"
+    }
+  },
+  {
+    // Kept to editors so panels keep their own "-", f-keys and ctrl-shift-p/n.
+    "context": "VimControl && !menu",
+    "bindings": {
+      "ctrl-shift-p": "pane::ActivatePreviousItem",
+      "ctrl-shift-n": "pane::ActivateNextItem",
+      "-": "pane::RevealInProjectPanel",
+      "\\ r": "editor::Format",
+      "f5": "debugger::Continue",
+      "f6": "debugger::StepInto",
+      "f7": "debugger::StepOver",
+      "f8": "debugger::StepOut"
+    }
+  },
+  {
+    // mini.surround keys; Zed's own ys/cs/ds still work.
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "s a": ["vim::PushAddSurrounds", {}],
+      "s d": "vim::PushDeleteSurrounds",
+      "s r": ["vim::PushChangeSurrounds", {}],
+      "g r n": "editor::Rename",
+      "g r a": "editor::ToggleCodeActions",
+      "g r u": "editor::FindAllReferences",
+      "g r i": "editor::GoToImplementation",
+      "g r d": "editor::GoToDefinition",
+      "g r r": "editor::GoToDefinition",
+      "g r shift-d": "editor::GoToDeclaration",
+      "g r t": "editor::GoToTypeDefinition",
+      "g shift-o": "outline::Toggle",
+      "g shift-w": "project_symbols::Toggle",
+      "ctrl-n": "editor::GoToNextReference",
+      "ctrl-p": "editor::GoToPreviousReference",
+      "] r": "editor::GoToNextReference",
+      "[ r": "editor::GoToPreviousReference"
+    }
+  },
+  {
+    // "> Editor" is needed: the search input's own Editor context binds ctrl-n/p to MoveDown/Up and would win otherwise.
+    "context": "BufferSearchBar > Editor",
+    "bindings": {
+      "ctrl-n": "search::SelectNextMatch",
+      "ctrl-p": "search::SelectPreviousMatch"
+    }
+  },
+  {
+    // "|| Editor" so these beat the Editor-level default cmd-shift-k (DeleteLine).
+    "context": "Workspace || Editor",
+    "bindings": {
+      "cmd-shift-k": "git_panel::ToggleFocus",
+      "alt-shift-k": "git::Switch"
+    }
+  },
+  {
+    // JetBrains fold keys; replaces Zed's buffer font zoom inside editors.
+    "context": "Editor",
+    "bindings": {
+      "cmd-=": "editor::UnfoldLines",
+      "cmd--": "editor::Fold",
+      "cmd-alt-=": "editor::UnfoldRecursive",
+      "cmd-alt--": "editor::FoldRecursive",
+      "cmd-+": "editor::UnfoldAll",
+      "cmd-_": "editor::FoldAll"
+    }
+  },
+  {
+    // Must stay after the block above so result views (gri/gru/grd) override ctrl-n/p, like :cnext/:cprev.
+    "context": "Editor && multibuffer && vim_mode == normal && !menu",
+    "bindings": {
+      "ctrl-n": "editor::MoveToStartOfNextExcerpt",
+      "ctrl-p": "editor::MoveToStartOfExcerpt"
+    }
+  },
+  {
+    "context": "vim_mode == visual",
+    "bindings": {
+      "shift-j": "editor::MoveLineDown",
+      "shift-k": "editor::MoveLineUp",
+      "space y": ["workspace::SendKeystrokes", "\" + y"],
+      "space p": ["workspace::SendKeystrokes", "\" _ d shift-p"],
+      "space d": ["workspace::SendKeystrokes", "\" _ d"],
+      "space c s": "agent::AddSelectionToThread",
+      "g r a": "editor::ToggleCodeActions"
+    }
+  },
+  {
+    "context": "Dock || (Editor && vim_mode == normal)",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown"
+    }
+  }
+]

@@ -30,6 +30,7 @@ dotfiles/
 ├── nvim_bak/.config/nvim_bak/... -> ~/.config/nvim_bak/... (old lazy.nvim config)
 ├── tmux/.config/tmux/tmux.conf   -> ~/.config/tmux/tmux.conf
 ├── ghostty/.config/ghostty/config
+├── zed/.config/zed/{settings,keymap}.json (vim mode, nvim-style keymaps)
 ├── starship/.config/starship.toml
 ├── lazygit/.config/lazygit/...
 ├── pi/.pi/agent/skills/          -> ~/.pi/agent/skills/
