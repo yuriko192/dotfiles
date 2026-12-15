@@ -1,0 +1,44 @@
+zed/.config/zed/settings.json
+  s_ad90b546023ffa::t_555ddb1a0eb98c 1-34,37-96
+  s_ad90b546023ffa::t_d0e5d44606190e 35-36
+  s_ad90b546023ffa::t_7cba02114f5e95 97-99
+README.md
+  s_ad90b546023ffa::t_823a76f3be4762 33
+zed/.config/zed/keymap.json
+  s_3acfc6b17d6630::t_758349526c5a0c 64-73
+  s_ad90b546023ffa::t_b60ac67d570822 1-3,6-9,11-44,47,50-63,115-124,127-138
+  s_3acfc6b17d6630::t_4aad8d45d83a47 75-76,79-81,110-114
+  s_3acfc6b17d6630::t_e52b1b2acf6219 90-97
+  s_3acfc6b17d6630::t_07d713a9527900 77-78
+  s_3acfc6b17d6630::t_676d2a0dfd9612 10
+  s_3acfc6b17d6630::t_36242164ed91d8 82-89
+  s_3acfc6b17d6630::t_e4fc0e8577bd6b 98-102,105-109
+  s_3acfc6b17d6630::t_8bba1ee08d6205 103-104
+  s_3acfc6b17d6630::t_a9ce246734a0ad 125-126
+  s_3acfc6b17d6630::t_2412af5e35df31 74
+  s_3acfc6b17d6630::t_d0faa9ae62387c 4-5,45-46,48-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "375a7b41646b06577453faa78ea039a217d40843",
+  "prompts": {},
+  "sessions": {
+    "s_3acfc6b17d6630": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90711452-98c7-4cc8-8554-117583c14213",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "ivan-wij <ivan.wijaya@tiket.com>"
+    },
+    "s_ad90b546023ffa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "65d6886c-bf6f-4881-8e49-565a407a5cf3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "ivan-wij <ivan.wijaya@tiket.com>"
+    }
+  }
+}
