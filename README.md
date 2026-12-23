@@ -113,6 +113,16 @@ stow -n -v zsh
 
 Prefer `scripts/link` when you want conflict prompts instead of manual backup/adopt.
 
+### Machine-specific jj config
+
+`jj/.config/jj/config.toml` holds only shared settings. Put identity and signing in `~/.config/jj/conf.d/local.toml`, which jj loads after `config.toml` and which is gitignored:
+
+```toml
+[user]
+name = "Your Name"
+email = "you@example.com"
+```
+
 ### If Stow refuses because a file already exists
 
 **Option A — back up, then stow**

@@ -8,3 +8,4 @@ cursor/.cursor/statsig-cache.json
 cursor/.cursor/cli-config.json
 cursor/.cursor/agent-cli-state.json
 jj/.config/jj/repos
+jj/.config/jj/conf.d/local.toml
