@@ -1,0 +1,23 @@
+.gitignore
+  s_c025dd7062d83a::t_a73f51e630ddf5 11
+jj/.config/jj/config.toml
+  s_c025dd7062d83a::t_a73f51e630ddf5 3-4
+README.md
+  s_c025dd7062d83a::t_1cef85431c799c 116-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "f8f3f5cd6479a73c86cbbdd18f7c5b269f6d8786",
+  "prompts": {},
+  "sessions": {
+    "s_c025dd7062d83a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "625e2863-f677-40ca-a922-0dfaf3949736",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "ivan-wij <ivan.wijaya@tiket.com>"
+    }
+  }
+}
