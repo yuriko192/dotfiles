@@ -1,0 +1,12 @@
+#:schema https://docs.jj-vcs.dev/latest/config-schema.json
+
+[user]
+name = "yuriko192"
+email = "ivanwijaya19@yahoo.co.id"
+
+[aliases]
+# jj bp <bookmark> [rev]: move a bookmark to rev (default @-), then push it
+bp = ["util", "exec", "--", "sh", "-c", '''
+b="${1:?usage: jj bp <bookmark> [rev]}"
+jj bookmark set "$b" -r "${2:-@-}" && jj git push --bookmark "$b"
+''', "jj-bp"]

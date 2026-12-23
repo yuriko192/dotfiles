@@ -33,6 +33,7 @@ dotfiles/
 ├── zed/.config/zed/{settings,keymap}.json (vim mode, nvim-style keymaps)
 ├── starship/.config/starship.toml
 ├── lazygit/.config/lazygit/...
+├── jj/.config/jj/config.toml    (`jj bp <bookmark> [rev]` sets and pushes a bookmark)
 ├── pi/.pi/agent/skills/          -> ~/.pi/agent/skills/
 ├── pi/.pi/...
 └── cursor/.cursor/...
@@ -93,6 +94,7 @@ stow tmux
 stow ghostty
 stow starship
 stow lazygit
+stow jj
 stow pi
 stow cursor
 ```
@@ -100,7 +102,7 @@ stow cursor
 Or all at once:
 
 ```bash
-stow zsh nvim tmux ghostty starship lazygit pi cursor
+stow zsh nvim tmux ghostty starship lazygit jj pi cursor
 ```
 
 Dry-run first (no changes):
@@ -179,8 +181,8 @@ After pulling or editing package files:
 ```bash
 cd ~/dotfiles
 git pull
-scripts/link zsh nvim tmux ghostty starship lazygit pi cursor
-# or: stow -R zsh nvim tmux ghostty starship lazygit pi cursor
+scripts/link zsh nvim tmux ghostty starship lazygit jj pi cursor
+# or: stow -R zsh nvim tmux ghostty starship lazygit jj pi cursor
 ```
 
 `stow -R` (restow) removes old symlinks for the package, then stows again.
