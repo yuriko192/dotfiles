@@ -134,5 +134,19 @@
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-j": "workspace::ActivatePaneDown"
     }
+  },
+  {
+    // Agent edits under review; replaces vim's ctrl-y line scroll only in these diffs.
+    "context": "Editor && agent_diff",
+    "bindings": {
+      "ctrl-y": "agent::Keep"
+    }
+  },
+  {
+    // Last so a visible prediction wins over vim's insert-mode ctrl-y (InsertFromAbove) and agent::Keep above.
+    "context": "Editor && edit_prediction",
+    "bindings": {
+      "ctrl-y": "editor::AcceptEditPrediction"
+    }
   }
 ]
