@@ -241,6 +241,10 @@ local servers = {
     },
   },
   jdtls = {},
+  kotlin_lsp = {
+    -- Gradle cannot import Android projects unless it knows where the SDK is.
+    cmd_env = { ANDROID_HOME = vim.env.ANDROID_HOME or vim.fn.expand '~/Android/Sdk' },
+  },
   ols = {},
   zls = {
     semantic_token = 'partial',
