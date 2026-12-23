@@ -4,9 +4,17 @@
 name = "yuriko192"
 email = "ivanwijaya19@yahoo.co.id"
 
-[aliases]
-# jj bp <bookmark> [rev]: move a bookmark to rev (default @-), then push it
-bp = ["util", "exec", "--", "sh", "-c", '''
-b="${1:?usage: jj bp <bookmark> [rev]}"
+[aliases.pb]
+doc = "Move a bookmark to a revision (default @-), then push it"
+definition = ["util", "exec", "--", "sh", "-c", '''
+case "${1:-}" in
+  -h | --help)
+    echo "Move a bookmark to a revision, then push it"
+    echo
+    echo "Usage: jj pb <bookmark> [rev]    (rev defaults to @-)"
+    exit 0
+    ;;
+esac
+b="${1:?usage: jj pb <bookmark> [rev]}"
 jj bookmark set "$b" -r "${2:-@-}" && jj git push --bookmark "$b"
-''', "jj-bp"]
+''', "jj-pb"]
