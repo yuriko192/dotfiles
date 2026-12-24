@@ -20,3 +20,32 @@ esac
 b="${1:?usage: jj pb <bookmark> [rev]}"
 jj bookmark set "$b" -r "${2:-@-}" && jj git push --bookmark "$b"
 ''', "jj-pb"]
+
+# Commits only the hunks in the patch file $OWN_HUNKS and leaves the rest in the working copy.
+# For agents that share a folder:
+#   jj diff --git <files> > p; (remove the hunks of others); OWN_HUNKS=p jj commit -m "..." --tool own-hunks
+[merge-tools.own-hunks]
+program = "sh"
+edit-args = ["-c", '''
+set -e
+patch=$(realpath "$OWN_HUNKS")
+find "$2" -mindepth 1 -delete
+cp -a "$1/." "$2/"
+chmod -R u+w "$2"
+cd "$2"
+git apply --recount "$patch"
+''', "own-hunks", "$left", "$right"]
+
+# Only for agents: aim sets JJ_OP_USERNAME to the ID of the session, for `claude --resume <id>`.
+[[--scope]]
+--when.environments = ["JJ_OP_USERNAME"]
+
+[--scope.templates]
+commit_trailers = '"Agent-Id: " ++ config("operation.username").as_string() ++ "\n"'
+
+# Agents may change commits of other agents, but not those of the user (without an ID) or pushed ones.
+[--scope.revset-aliases]
+"immutable_heads()" = '''
+builtin_immutable_heads() | remote_bookmarks()
+| (~description(exact:"") ~ description(regex:"(?m)^Agent-Id: ") ~ root())
+'''
