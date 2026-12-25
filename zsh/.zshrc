@@ -194,6 +194,8 @@ fi
 
 
 
+alias claude='aim claude'
+alias agy='aim agy'
 
 # Added by Antigravity CLI installer
 export PATH="/Users/ivan.wijaya/.local/bin:$PATH"

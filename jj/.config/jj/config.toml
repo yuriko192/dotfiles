@@ -5,6 +5,7 @@ editor = "nvim"
 
 [aliases]
 e = ["edit"]
+n = ["new"]
 
 [aliases.pb]
 doc = "Move a bookmark to a revision (default @-), then push it"
