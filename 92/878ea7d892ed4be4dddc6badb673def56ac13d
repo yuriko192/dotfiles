@@ -1,0 +1,31 @@
+nvim/.config/nvim/lua/kickstart/plugins/lsp_config.lua
+  s_3ffbf47dee1030::t_773525049e54a8 253-260
+nvim/.config/nvim/lua/custom/symbols.lua
+  s_3ffbf47dee1030::t_35555245146418 57-58
+nvim/.config/nvim/init.lua
+  s_9bb9fcaccb0c7b::t_18cd1640d1df48 433,435-436
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "92878ea7d892ed4be4dddc6badb673def56ac13d",
+  "prompts": {},
+  "sessions": {
+    "s_3ffbf47dee1030": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "57d8e228-eedf-444f-8406-a01d047524ca",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": null
+    },
+    "s_9bb9fcaccb0c7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f927bb24-cf59-40dc-9df9-430fc5b5ace3",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "ivan-wij <ivan.wijaya@tiket.com>"
+    }
+  }
+}
