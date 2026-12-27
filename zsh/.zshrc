@@ -196,6 +196,11 @@ fi
 
 alias claude='aim claude'
 alias agy='aim agy'
+alias opus='claude --model opus'
+alias sonnet='claude --model sonnet'
+alias haiku='claude --model haiku'
+alias helium='agy --model gemini-helium-high'
+alias neon='agy --model gemini-4-neon-high'
 
 # Added by Antigravity CLI installer
 export PATH="/Users/ivan.wijaya/.local/bin:$PATH"
