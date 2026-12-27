@@ -54,5 +54,7 @@ vim.keymap.set('n', '<leader>sG', function()
     bufnr = bufnr,
     prompt_title = 'Find Symbols',
     file_ignore_patterns = { '_test%.go$' },
+    -- Capitals and separators make servers skip other naming styles (rust-analyzer: page_router for pageR)
+    on_input_filter_cb = function(prompt) return { prompt = (prompt:lower():gsub('[_-]', '')) } end,
   }
 end, { desc = 'Find Symbols' })

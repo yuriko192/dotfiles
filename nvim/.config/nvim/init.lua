@@ -430,8 +430,10 @@ do
     pickers = {
       find_files = {
         hidden = true,
-        find_command = { 'rg', '--files', '--color', 'never', '--glob', '!.git', '--glob', '!.jj' },
+        find_command = { 'rg', '--files', '--color', 'never', '--glob', '!.git', '--glob', '!.jj', '--glob', '!.serena' },
       },
+      live_grep = { additional_args = { '--hidden', '--glob', '!.git', '--glob', '!.jj', '--glob', '!.serena' } },
+      grep_string = { additional_args = { '--hidden', '--glob', '!.git', '--glob', '!.jj', '--glob', '!.serena' } },
     },
     extensions = {
       ['ui-select'] = {
