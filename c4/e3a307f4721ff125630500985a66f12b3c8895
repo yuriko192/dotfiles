@@ -1,0 +1,22 @@
+zsh/.zshrc
+  s_c10ad1097f4ff2::t_9ab1cc9e421c84 202
+  s_c10ad1097f4ff2::t_2b093d10a82d1c 203
+  s_c10ad1097f4ff2::t_957b7a4ede879a 199-200
+  s_c10ad1097f4ff2::t_4de195434ce075 201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "c4e3a307f4721ff125630500985a66f12b3c8895",
+  "prompts": {},
+  "sessions": {
+    "s_c10ad1097f4ff2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c9721c0b-1b83-4e07-9207-504bc58e0728",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "ivan-wij <ivan.wijaya@tiket.com>"
+    }
+  }
+}
