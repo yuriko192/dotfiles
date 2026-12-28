@@ -1,0 +1,19 @@
+nvim/.config/nvim/lua/custom/plugins/go_nvim.lua
+  s_6ee31a422684dd::t_76b3a3fc269170 7-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "ce489c3fc9827b5241929043c3c3fdf3b4517e8a",
+  "prompts": {},
+  "sessions": {
+    "s_6ee31a422684dd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd29d309-0079-4eb3-bf21-46980d5fee96",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "ivan-wij <ivan.wijaya@tiket.com>"
+    }
+  }
+}
