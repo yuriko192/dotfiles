@@ -1,0 +1,20 @@
+nvim/.config/nvim/init.lua
+  s_56f16608f90f6c::t_6efe54bd621329 425-426
+  s_56f16608f90f6c::t_ae5942a6b16f24 441-443
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "799d1143eda58e320147107d00e2169ce992a5d2",
+  "prompts": {},
+  "sessions": {
+    "s_56f16608f90f6c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e31aeb1b-9dfc-4ef3-b7e2-19e54cc30137",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "ivan-wij <ivan.wijaya@tiket.com>"
+    }
+  }
+}
