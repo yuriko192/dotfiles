@@ -10,6 +10,12 @@ n = ["new"]
 [git]
 confirm-before-push = "on-multiple"
 
+[remotes.origin]
+auto-track-bookmarks = "*"
+auto-track-tags = "*"
+
+
+
 [aliases.pb]
 doc = "Move a bookmark to a revision (default @-), then push it"
 definition = ["util", "exec", "--", "sh", "-c", '''
