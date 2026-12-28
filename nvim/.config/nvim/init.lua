@@ -422,6 +422,8 @@ do
 
   -- See `:help telescope` and `:help telescope.setup()`
   local exclude_args = { '--glob', '!.git', '--glob', '!.jj', '--glob', '!.serena', '--glob', '!*_mock.go' }
+  -- LSP pickers never call rg, so the globs above cannot reach them
+  local hide_mocks = { file_ignore_patterns = { '_mock%.go$' } }
 
   require('telescope').setup {
     -- defaults = {
@@ -436,6 +438,9 @@ do
       },
       live_grep = { additional_args = vim.list_extend({ '--hidden' }, exclude_args) },
       grep_string = { additional_args = vim.list_extend({ '--hidden' }, exclude_args) },
+      lsp_implementations = hide_mocks,
+      lsp_references = hide_mocks,
+      lsp_dynamic_workspace_symbols = hide_mocks,
     },
     extensions = {
       ['ui-select'] = {
