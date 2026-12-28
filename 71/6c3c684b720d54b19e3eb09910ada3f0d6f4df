@@ -1,0 +1,19 @@
+pi/.pi/agent/auth.json
+  s_b27be7c3733e11::t_4bd2382ca702bf 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "716c3c684b720d54b19e3eb09910ada3f0d6f4df",
+  "prompts": {},
+  "sessions": {
+    "s_b27be7c3733e11": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "06d2e84e-0865-40e4-97bb-2dc5fe32e9e7",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "ivan-wij <ivan.wijaya@tiket.com>"
+    }
+  }
+}
