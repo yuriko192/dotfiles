@@ -1,0 +1,19 @@
+jj/.config/jj/config.toml
+  s_91c6cf24927e6f::t_7e04b468cf3fdd 13-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "bf268fb40eef368a1d045e133aba1fac9fc531d1",
+  "prompts": {},
+  "sessions": {
+    "s_91c6cf24927e6f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e8ee292f-a395-4c79-bcbb-b3fa485c5ee0",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "ivan-wij <ivan.wijaya@tiket.com>"
+    }
+  }
+}
