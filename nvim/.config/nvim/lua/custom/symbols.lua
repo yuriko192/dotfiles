@@ -53,7 +53,7 @@ vim.keymap.set('n', '<leader>sG', function()
   require('telescope.builtin').lsp_dynamic_workspace_symbols {
     bufnr = bufnr,
     prompt_title = 'Find Symbols',
-    file_ignore_patterns = { '_test%.go$' },
+    file_ignore_patterns = { '_test%.go$', '_mock%.go$' },
     -- Capitals and separators make servers skip other naming styles (rust-analyzer: page_router for pageR)
     on_input_filter_cb = function(prompt) return { prompt = (prompt:lower():gsub('[_-]', '')) } end,
   }

@@ -421,6 +421,8 @@ do
   vim.pack.add(telescope_plugins)
 
   -- See `:help telescope` and `:help telescope.setup()`
+  local exclude_args = { '--glob', '!.git', '--glob', '!.jj', '--glob', '!.serena', '--glob', '!*_mock.go' }
+
   require('telescope').setup {
     -- defaults = {
     --   mappings = {
@@ -430,10 +432,10 @@ do
     pickers = {
       find_files = {
         hidden = true,
-        find_command = { 'rg', '--files', '--color', 'never', '--glob', '!.git', '--glob', '!.jj', '--glob', '!.serena' },
+        find_command = vim.list_extend({ 'rg', '--files', '--color', 'never' }, exclude_args),
       },
-      live_grep = { additional_args = { '--hidden', '--glob', '!.git', '--glob', '!.jj', '--glob', '!.serena' } },
-      grep_string = { additional_args = { '--hidden', '--glob', '!.git', '--glob', '!.jj', '--glob', '!.serena' } },
+      live_grep = { additional_args = vim.list_extend({ '--hidden' }, exclude_args) },
+      grep_string = { additional_args = vim.list_extend({ '--hidden' }, exclude_args) },
     },
     extensions = {
       ['ui-select'] = {
