@@ -36,6 +36,7 @@ dotfiles/
 ├── jj/.config/jj/config.toml    (`jj pb <bookmark> [rev]` sets and pushes a bookmark)
 ├── pi/.pi/agent/skills/          -> ~/.pi/agent/skills/
 ├── pi/.pi/...
+├── omp/.omp/agent/...            -> ~/.omp/agent/... (`config.yml`, `mcp.json`, skills, extensions)
 └── cursor/.cursor/...
 ```
 
@@ -96,13 +97,14 @@ stow starship
 stow lazygit
 stow jj
 stow pi
+stow omp
 stow cursor
 ```
 
 Or all at once:
 
 ```bash
-stow zsh nvim tmux ghostty starship lazygit jj pi cursor
+stow zsh nvim tmux ghostty starship lazygit jj pi omp cursor
 ```
 
 Dry-run first (no changes):
@@ -246,6 +248,6 @@ stow -t "$HOME" zsh
 ## Notes
 
 - Prefer one package per tool (`zsh`, `nvim`, `tmux`, …).
-- Do not commit secrets (tokens, `auth.json` with real credentials, private keys). Use empty stubs or keep those files unstowed on the machine.
+- Do not commit secrets (tokens, `auth.json` with real credentials, private keys). Use empty stubs or keep those files unstowed on the machine. `omp/.omp/agent/models.yml` is gitignored because it holds the 9router API key; keep a local copy unstowed.
 - Avoid stowing large app data dirs (`node_modules`, session logs, databases). Stow only the config files you care about.
 - See [AGENTS.md](AGENTS.md) for conventions when editing this repo with an AI agent.
