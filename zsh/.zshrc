@@ -196,9 +196,12 @@ fi
 
 alias claude='aim claude'
 alias agy='aim agy'
-alias opus='claude --model opus'
-alias sonnet='claude --model sonnet'
-alias haiku='claude --model haiku'
+alias jcode='aim jcode'
+alias omp='aim omp'
+
+alias opus='aim omp --model 9router/cc/claude-opus-5-6'
+alias sonnet='aim omp --model 9router/cc/claude-sonnet-5-6'
+alias haiku='aim omp --model 9router/cc/claude-haiku-5-5'
 alias helium='agy --model gemini-helium-high'
 alias neon='agy --model gemini-4-neon-high'
 
@@ -211,6 +214,8 @@ export HEADROOM_HOST="127.0.0.1"
 export HEADROOM_MODE="cache"
 export HEADROOM_BACKEND="anthropic"
 export HEADROOM_TELEMETRY="off"
+export HEADROOM_LOSSLESS="1"
+export HEADROOM_NO_CCR="1"
 export ANTHROPIC_BASE_URL="http://127.0.0.1:8787"
 export ENABLE_TOOL_SEARCH="true"
 export OPENAI_BASE_URL="http://127.0.0.1:8787/v1"
