@@ -1,0 +1,15 @@
+setupVersion: 3
+defaultThinkingLevel: high
+autolearn:
+  enabled: true
+  autoContinue: false
+modelRoles:
+  default: 9router/openrouter/deepseek/deepseek-v4.1-flash-1214:high
+symbolPreset: nerd
+composer:
+  shape: band
+theme:
+  dark: titanium
+  light: light
+update:
+  auto: false
