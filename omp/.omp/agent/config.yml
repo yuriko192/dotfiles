@@ -3,8 +3,7 @@ defaultThinkingLevel: high
 autolearn:
   enabled: true
   autoContinue: false
-modelRoles:
-  default: 9router/openrouter/deepseek/deepseek-v4.1-flash-1214:high
+modelRoles: { default: 9router/personal_models:high }
 symbolPreset: nerd
 composer:
   shape: band
@@ -12,4 +11,10 @@ theme:
   dark: titanium
   light: light
 update:
-  auto: false
+  auto: true
+memory:
+  backend: mnemopi
+astGrep:
+  enabled: true
+browser:
+  relay: true

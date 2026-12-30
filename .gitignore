@@ -1,4 +1,7 @@
-*/.DS_Store
+*/
+.DS_Store
+.serena/
+*.lock
 */.nvimlog
 pi/.pi/agent/sessions
 cursor/.cursor/chats
