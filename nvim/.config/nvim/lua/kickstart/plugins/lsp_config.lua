@@ -247,6 +247,8 @@ local servers = {
   },
   ols = {},
   zls = {
+    -- Mason's copy lags behind; pacman keeps this one in step with zig
+    cmd = { '/usr/bin/zls' },
     semantic_token = 'partial',
   },
   pyright = {},
